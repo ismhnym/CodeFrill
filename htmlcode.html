@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CodeFrill | HTML</title>
+<link rel="stylesheet" href="htmlcode.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=book_4" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_outward" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="theme.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+     <a href="index.html">
+      <button class="back-button"><i class="fas fa-arrow-left"></i></button>
+     </a> 
+      <h1>HTML</h1>
+      <div style="width: 60px;"></div> <!-- spacer to balance header -->
+    </header>
+    <div class="for-button">
+        <button id="modBtn" onclick="showtext('module')">Module</button>
+        <button id="testBtn" onclick="showtext('test')">Test</button>
+        <button id="disBtn" onclick="showtext('Discussion')">Discussion</button>
+      </div>
+    <main>
+
+
+        <div id="module" class="handout">
+          <div class="topic">
+            <div class="handouttopic">
+        <h1>What Is HTML?</h1>
+         <p>HTML stands for HyperText Markup Language. It’s not a programming language that makes things move or calculate. <br>
+         It’s a markup language, which means it tells the computer how to organize and display content on a webpage. <br>
+        Think of HTML like the blueprint for a webpage. It doesn’t make things pretty or interactive, it builds the basic structure: <br> <br>
+      <h4> headings, paragraphs, images, links, and more.</h1></p>
+
+        <h1>How HTML Works</h1>
+        <p>HTML uses tags to mark different parts of a webpage. Tags are written inside angle <br> brackets like "tagname". Most tags come in pairs:</p>
+        <ul>
+        <li>An opening tag: "p"</li>
+        <li>A closing tag: "/p"</li>
+        </ul>
+        <p>Everything between those tags is the content that will be shown.</p>
+        <br><br>
+
+        <h3>!DOCTYPE HTML</h3>
+        <p>This tells the browser that the page uses HTML5, which is the latest version of HTML.</p>
+
+        <p>You only need this once at the very top of your file</p>
+
+        <h3>HTML and /HTML</h3>
+        <p>This wraps the entire HTML document. Everything goes inside these tags.</p>
+
+        <p>All your content goes here</p>
+
+        <h3>head and /head</h3>
+        <p>This section contains information about the webpage, not what people see. <br>
+        It can include the title, links to stylesheets, and other metadata.</p>
+        <p>For Example is <br>
+        head <br> "title" My Website "/title" </p>
+
+        <h3>title and /title</h3>
+        <p>This sets the name of the webpage that appears in the browser tab.</p>
+
+        <h3>body and /body</h3>
+        <p>This is where all the visible content goes headings, paragraphs, images, links, etc.</p>
+        <p>"body" <br> "h1" Hello World "/h1" <br> "/body"</p>
+
+        <h3>h1 and /h1</h3>
+        <p>These are heading tags. "h1" is the biggest and most important, like a title. <br>
+         "h6" is the smallest.</p>
+
+         <h3>p and /p</h3>
+         <p>This tag is for paragraphs regular blocks of text.</p>
+
+         <h3>a and /a</h3>
+         <p>This tag creates a link to another page or website. <br> You need to add an href attribute to tell it where to go. </p>
+
+         <p>You will use it when you insert a link</p>
+
+         <h3>img</h3>
+         <p>This tag shows an image. It doesn’t need a closing tag, <br> but it does need a src (source) and alt (alternative text).</p>
+
+         <h3>ul, ol, and li</h3>
+         <p>These tags create lists.</p>
+         <ul>
+          <li>ul  is for unordered lists (bullets)</li>
+          <li>ol  is for ordered lists (numbers)</li>
+          <li>li is for each list item</li>
+</ul>
+          </div>
+        </div>
+        </div>
+         
+        <div id="Discussion" class="video-section">
+          <h2>Discussion Videos</h2>
+          <div class="video-warning">
+            <p>Be ready to take down notes as there will be mini quizzes as the video goes on.</p>
+          </div>
+
+          <!-- Quiz Status Panel -->
+          <div class="quiz-status-panel">
+            <h4><i class="fas fa-clipboard-check"></i> Quiz Progress</h4>
+            <div id="quizStatusList" class="quiz-status-list"></div>
+            <button id="retakeQuizBtn" class="retake-quiz-btn" style="display: none;">Retake All Quizzes</button>
+          </div>
+
+          <!-- Floating Video Notes Panel -->
+          <div id="videoNotesPanel" class="video-notes-panel" style="display: none;">
+            <div class="video-notes-header">
+              <span>Quick Notes</span>
+              <button id="closeVideoNotes" class="close-video-notes">&times;</button>
+            </div>
+            <div id="videoNotesList" class="video-notes-list"></div>
+            <textarea id="videoNoteInput" class="video-note-input-field" placeholder="Type a note and press Enter..."></textarea>
+          </div>
+          <button id="toggleVideoNotes" class="toggle-video-notes" title="Take Notes">
+            <i class="fas fa-sticky-note"></i> Notes
+          </button>
+          
+          <h4>Html structure</h4>
+          <div class="video-container">
+            <video class="video-thumb" data-modal="videoModal2" width="100%" height="auto">
+              <source src="Discussions/CrushkosiR.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-modal" id="videoModal2">
+            <div class="modal-content">
+              <video id="modalVideo2" controls>
+                <source src="Discussions/CrushkosiR.mp4" type="video/mp4">
+              </video>
+              <span class="close2">&times;</span>
+            </div>
+          </div>
+
+
+          <!-- Quiz Modal for Video -->
+          <div class="quiz-modal" id="videoQuizModal">
+            <div class="quiz-modal-content">
+              <button id="closeQuizModal" class="close-quiz-modal">&times;</button>
+              <div id="quizCountdown" class="quiz-countdown">
+                <div id="fullscreenWarning" class="fullscreen-warning" style="display: none;">
+                
+                </div>
+                <h3>Quiz Coming Up!</h3>
+                <p>Get ready in <span id="countdownTimer">10</span> seconds</p>
+                <button id="skipCountdownBtn" class="skip-countdown-btn">Skip & Take Quiz</button>
+                <div class="quiz-notes-section">
+                  <label for="quizNoteInput">Notes from Video:</label>
+                  <div id="videoNotesDisplay" class="video-notes-display"></div>
+                  <textarea id="quizNoteInput" class="quiz-note-input" placeholder="Take more notes while waiting..."></textarea>
+                </div>
+              </div>
+              <div id="quizContent" class="quiz-content" style="display: none;">
+                <h3>Mini Quiz!</h3>
+                <p id="quizQuestion"></p>
+                <div id="quizOptions"></div>
+                <div id="codeEditorSection" class="code-editor-section" style="display: none;">
+                  <label for="codeEditor">Write your HTML code:</label>
+                  <textarea id="codeEditor" class="code-editor" placeholder="Type your HTML code here..."></textarea>
+                  <div id="codeHints" class="code-hints"></div>
+                </div>
+                <p id="quizFeedback" class="quiz-feedback"></p>
+                <button id="quizSubmitBtn" class="quiz-submit-btn">Submit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+      <!-- Notes section -->
+      <aside id="notepad" class="notes-section">
+        <div class="notes-header">
+          <span>Notes</span>
+          <span class="add-note-btn" title="Add Note">+</span>
+        </div>
+        <textarea class="note-input" placeholder="Write a note..."></textarea>
+        <div class="notes-list" id="notes-list">
+       </div>
+      </aside>
+      
+    </main>
+    <footer>
+      © CodeFrill | ITMAWD21
+    </footer>
+  </div>
+  <script src="htmlcode.js" defer></script>
+
+</body>
+</html>
